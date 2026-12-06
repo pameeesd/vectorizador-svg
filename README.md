@@ -272,6 +272,11 @@ pytest tests/ -v --cov=app
   * `vite` actualizado a 6.4.6 y `cross-spawn` a 7.1.2. Quedan avisos moderados en las herramientas de ESLint.
   * Acciones de GitHub actualizadas, `trivy-action` fijada a un commit y escaneo de Docker ejecutado también en los Pull Requests.
 
+### [CI/CD y Docker - Node 20 sin soporte]
+* **Problema:** Los workflows y la imagen del frontend compilaban con Node 20, cuyo soporte terminó el 30 de abril de 2026.
+* **Causa Raíz:** La versión estaba fijada en `ci.yml`, `security-audit.yml` y `frontend/Dockerfile`.
+* **Solución Aplicada:** Se actualizó a Node 24 LTS (con soporte hasta abril de 2028) en los tres archivos.
+
 ---
 
 ## 📄 Licencia
