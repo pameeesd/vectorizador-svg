@@ -20,10 +20,10 @@ jobs:
         working-directory: backend
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -46,9 +46,9 @@ jobs:
         run: pytest tests/ -v --tb=short --cov=app --cov-report=xml
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
-          file: ./backend/coverage.xml
+          files: ./backend/coverage.xml
           flags: backend
           fail_ci_if_error: false
 
@@ -61,10 +61,10 @@ jobs:
         working-directory: frontend
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Node.js 20
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "20"
           cache: npm
@@ -87,23 +87,29 @@ jobs:
     name: Docker · Security Scan
     runs-on: ubuntu-latest
     needs: [backend-lint-test, frontend-lint-build]
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Build backend image
         run: docker build -t vectorizador-backend:${{ github.sha }} ./backend
 
+      - name: Build frontend image
+        run: docker build -t vectorizador-frontend:${{ github.sha }} ./frontend
+
       - name: Run Trivy vulnerability scan
-        uses: aquasecurity/trivy-action@master
+        # Fijado a un commit exacto: una etiqueta o rama puede cambiar de contenido
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: vectorizador-backend:${{ github.sha }}
           format: "sarif"
           output: trivy-results.sarif
           severity: "HIGH,CRITICAL"
+          limit-severities-for-sarif: true
 
       - name: Upload Trivy scan results
-        uses: github/codeql-action/upload-sarif@v3
+        # Los PR desde forks no tienen permiso para publicar resultados
+        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: trivy-results.sarif

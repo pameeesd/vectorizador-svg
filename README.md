@@ -257,6 +257,21 @@ pytest tests/ -v --cov=app
 * **Causa Raíz:** `backend/requirements-dev.txt` no incluía las herramientas de análisis estático (`ruff`, `mypy`, `pytest-cov`), y el runner de frontend invocaba `npm ci` sin existir un `package-lock.json` en el repositorio.
 * **Solución Aplicada:** Se añadieron `ruff>=0.4.0`, `mypy>=1.10.0` y `pytest-cov>=5.0.0` en `backend/requirements-dev.txt`, y se modificó `npm ci` por `npm install` en `.github/workflows/ci.yml` y `.github/workflows/security-audit.yml`.
 
+### [CI/CD Pipeline - El pipeline nunca llegaba a pasar]
+* **Problema:** Todas las ejecuciones de `CI/CD` fallaban en Ruff y ESLint, y la auditoría semanal fallaba en `npm audit`. Cada job se detenía en el primer error, lo que ocultaba los siguientes.
+* **Causa Raíz:**
+  * Ruff no tenía versión ni reglas fijadas, por lo que una versión nueva revisaba más cosas por defecto.
+  * Los 7 tests usaban el host `testserver`, rechazado por `TrustedHostMiddleware` (6 fallaban con error 400).
+  * `vtracer` 1.0.0 elimina `convert_image_to_svg_py` y la dependencia no tenía límite de versión.
+  * El frontend no tenía archivo de configuración de ESLint ni `package-lock.json` versionado.
+  * `vite` y `cross-spawn` tenían vulnerabilidades de severidad alta o crítica.
+* **Solución Aplicada:**
+  * `backend/pyproject.toml` con reglas explícitas, versión fija de Ruff y corrección de errores de lint y tipos.
+  * Tests conectados como `localhost` y `vtracer` limitado a `<1.0`.
+  * `frontend/.eslintrc.cjs`, lockfile versionado y `npm ci` en workflows y Dockerfile.
+  * `vite` actualizado a 6.4.6 y `cross-spawn` a 7.1.2. Quedan avisos moderados en las herramientas de ESLint.
+  * Acciones de GitHub actualizadas, `trivy-action` fijada a un commit y escaneo de Docker ejecutado también en los Pull Requests.
+
 ---
 
 ## 📄 Licencia
