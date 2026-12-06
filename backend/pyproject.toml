@@ -1,0 +1,10 @@
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+# Reglas explícitas: así una versión nueva de Ruff no cambia lo que se revisa.
+select = ["E4", "E7", "E9", "F", "B", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+# En FastAPI es normal llamar a estas funciones como valor por defecto.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.File", "fastapi.Form"]

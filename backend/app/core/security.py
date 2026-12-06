@@ -1,12 +1,9 @@
 """Security utilities: input validation, file type checking, and sanitization."""
 
 import hashlib
-import io
-import os
 import re
 import unicodedata
 from pathlib import Path
-from typing import Tuple
 
 from fastapi import HTTPException, UploadFile, status
 
@@ -35,7 +32,7 @@ def _detect_mime_from_magic(header: bytes) -> str | None:
     return None
 
 
-async def validate_upload(file: UploadFile) -> Tuple[bytes, str]:
+async def validate_upload(file: UploadFile) -> tuple[bytes, str]:
     """
     Validate an uploaded file for type, size, and content safety.
 
