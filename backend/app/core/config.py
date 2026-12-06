@@ -1,7 +1,7 @@
 """Application configuration using Pydantic Settings."""
 
 from functools import lru_cache
-from typing import List
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -25,12 +25,12 @@ class Settings(BaseSettings):
     API_PREFIX: str = "/api/v1"
 
     # CORS — comma-separated origins in .env, e.g. "http://localhost:3000,https://yourdomain.com"
-    CORS_ORIGINS: List[str] = ["http://localhost:3000", "http://localhost:5173"]
+    CORS_ORIGINS: list[str] = ["http://localhost:3000", "http://localhost:5173"]
 
     # Upload limits
     MAX_UPLOAD_SIZE_MB: int = 10          # Maximum file size in MB
     MAX_IMAGE_DIMENSION: int = 4096       # Maximum width or height in pixels
-    ALLOWED_CONTENT_TYPES: List[str] = [
+    ALLOWED_CONTENT_TYPES: list[str] = [
         "image/png",
         "image/jpeg",
         "image/jpg",
@@ -40,7 +40,7 @@ class Settings(BaseSettings):
     ]
 
     # Vectorization defaults
-    DEFAULT_COLOR_MODE: str = "color"     # "color" | "binary"
+    DEFAULT_COLOR_MODE: Literal["color", "binary"] = "color"     # "color" | "binary"
     DEFAULT_FILTER_SPECKLE: int = 4
     DEFAULT_COLOR_PRECISION: int = 6
     DEFAULT_LAYER_DIFFERENCE: int = 16
@@ -59,7 +59,7 @@ class Settings(BaseSettings):
 
     # Security
     SECRET_KEY: str = "CHANGE_ME_IN_PRODUCTION_USE_32_CHAR_RANDOM_STRING"
-    TRUSTED_HOSTS: List[str] = ["localhost", "127.0.0.1"]
+    TRUSTED_HOSTS: list[str] = ["localhost", "127.0.0.1"]
 
 
 @lru_cache

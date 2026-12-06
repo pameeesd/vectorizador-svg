@@ -1,12 +1,11 @@
 """Vectorization service: image preprocessing + SVG generation."""
 
-import io
 import os
 import re
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal, Tuple
+from typing import Literal
 
 import cv2
 import numpy as np
@@ -59,7 +58,7 @@ class VectorizationError(RuntimeError):
     """Raised when the vectorization step fails."""
 
 
-def _preprocess_image(raw: bytes, color_mode: ColorMode) -> Tuple[bytes, bool]:
+def _preprocess_image(raw: bytes, color_mode: ColorMode) -> tuple[bytes, bool]:
     """
     Use OpenCV to clean and normalise the image before tracing.
 

@@ -5,8 +5,8 @@ RUN groupadd -r appgroup && useradd -r -g appgroup -s /bin/false appuser
 
 WORKDIR /app
 
-# Install system dependencies (OpenCV headless needs libglib2)
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# Apply pending security updates, then install system dependencies (OpenCV headless needs libglib2)
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     libglib2.0-0t64 \
     && rm -rf /var/lib/apt/lists/*
 

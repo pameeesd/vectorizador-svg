@@ -1,17 +1,15 @@
 """Integration tests for the vectorization API."""
 
 import io
-import os
-from pathlib import Path
 
-import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 from PIL import Image, ImageDraw
 
 from app.main import app
 
-client = TestClient(app)
+# TrustedHostMiddleware solo acepta los hosts de TRUSTED_HOSTS (no "testserver")
+client = TestClient(app, base_url="http://localhost")
 
 
 def _make_png(width: int = 64, height: int = 64, color: bool = True) -> bytes:

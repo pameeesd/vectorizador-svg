@@ -3,6 +3,6 @@ uvicorn[standard]>=0.29.0
 python-multipart>=0.0.9
 pydantic-settings>=2.2.0
 opencv-python-headless>=4.9.0.80
-vtracer>=0.6.0
+vtracer>=0.6.11,<1.0   # 1.0 elimina convert_image_to_svg_py
 numpy>=1.26.0
 slowapi>=0.1.9
